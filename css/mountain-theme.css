@@ -1,0 +1,193 @@
+/* ==========================================================================
+   MOUNTAIN THEME — carries the first page's look across the whole site:
+   midnight-black ground (60%), blue atmosphere (30%), a little lime (10%),
+   silver-grey headings like the hero name, falling snow, and the mountain
+   photo again at the very bottom. Switched on by class="theme-mountain" on <body>.
+   ========================================================================== */
+
+.theme-mountain {
+  --accent: #7aa7dc;                    /* readable blue built from #093E78 */
+  --green: var(--h-lime);               /* the 10% accent */
+  --m-text: #c9d1dc;
+  --m-dim: rgba(201, 209, 220, .66);
+  --m-faint: rgba(201, 209, 220, .42);
+  --m-line: rgba(160, 180, 210, .15);
+  --m-glass: rgba(14, 22, 38, .55);
+  --m-glow: rgba(var(--blue-rgb), .32);
+  background: var(--h-black);
+}
+
+/* silver-grey headings, same as the hero name */
+.theme-mountain .sec-title,
+.theme-mountain .p-title,
+.theme-mountain .contact-title em,
+.theme-mountain .stat b,
+.theme-mountain .ascent-title,
+.theme-mountain .ascent-card h3,
+.theme-mountain .summit-card h4,
+.theme-mountain .alt-val,
+.theme-mountain .foot-word {
+  background: var(--name-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.theme-mountain .eyebrow { color: #8fa9cc; }
+.theme-mountain .sec-blurb { color: var(--m-dim); }
+
+/* falling snow across the site (drawn by js/mountain-theme.js; hidden while the hero's own snow is on screen) */
+#site-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; transition: opacity .6s; }
+
+/* ---------- loader ---------- */
+.theme-mountain #loader { background: var(--h-black); color: var(--m-text); }
+.theme-mountain .loader-pill { background: rgba(201, 209, 220, .08); }
+.theme-mountain .loader-bar { background: var(--name-grad); }
+
+/* ---------- about / timeline ---------- */
+.theme-mountain #about {
+  background: radial-gradient(70% 35% at 50% 0%, var(--m-glow), transparent 70%), var(--h-black);
+  color: var(--m-text);
+}
+.theme-mountain .stat span, .theme-mountain .t-label { color: var(--m-faint); }
+.theme-mountain .ac-rope span { color: var(--m-dim); }
+.theme-mountain .tag { color: var(--m-dim); border-color: var(--m-line); }
+
+/* ---------- certificates ---------- */
+.theme-mountain #certificates { background: radial-gradient(60% 40% at 50% 100%, var(--m-glow), transparent 70%), var(--h-black); }
+.theme-mountain .pill-outline { color: var(--m-text); border-color: var(--m-line); }
+.theme-mountain .pill-outline:hover { background: var(--h-lime); color: var(--h-black); border-color: var(--h-lime); }
+
+/* ---------- projects (was cream) ---------- */
+.theme-mountain #projects {
+  background: radial-gradient(60% 40% at 50% 0%, rgba(var(--blue-rgb), .22), transparent 70%), var(--h-black);
+  color: var(--m-text);
+}
+.theme-mountain .p-cat { color: var(--m-faint); }
+.theme-mountain .p-desc { color: var(--m-dim); }
+.theme-mountain .p-tags span { background: rgba(201, 209, 220, .06); border: 1px solid var(--m-line); color: var(--m-text); }
+.theme-mountain .p-link { color: var(--m-text); }
+.theme-mountain .p-more { background: var(--h-lime); color: var(--h-black); }
+.theme-mountain .p-more:hover { background: var(--acc-hi); }
+
+/* ---------- contact (was cream) ---------- */
+.theme-mountain #contact {
+  background: radial-gradient(40% 40% at 50% 26%, rgba(var(--blue-rgb), .5), transparent 70%), var(--h-black);   /* glow behind the summit */
+  color: var(--m-text);
+}
+.theme-mountain .contact-blurb { color: var(--m-dim); }
+.theme-mountain .send-btn { background: var(--h-lime); color: var(--h-black); }
+.theme-mountain .send-btn:hover { background: var(--acc-hi); }
+.theme-mountain .form-note { color: var(--m-dim); }
+
+/* ---------- footer (was cream) — the mountain photo returns behind the giant name ---------- */
+.theme-mountain #footer { background: var(--h-black); color: var(--m-text); border-top-color: var(--m-line); }
+.theme-mountain .logo-box { background: rgba(201, 209, 220, .08); color: var(--m-text); }
+.theme-mountain .foot-brand p { color: var(--m-dim); }
+.theme-mountain .resume-btn { background: var(--h-lime); color: var(--h-black); }
+.theme-mountain .legal, .theme-mountain .foot-cols h4 { color: var(--m-faint); }
+.theme-mountain .foot-giant { min-height: 30vw; background: radial-gradient(50% 60% at 50% 70%, var(--m-glow), transparent 75%); }
+.theme-mountain .foot-landscape {
+  z-index: 0;
+  background:
+    linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 72%, var(--h-black) 100%),
+    url("../assets/mountain.webp") center bottom / 100% auto no-repeat;
+  -webkit-mask-image: none; mask-image: none;
+}
+.theme-mountain .foot-word { z-index: 1; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .7)); }
+
+/* ---------- footer: base camp on glass, the summit log, and the name cut out of the mountain ---------- */
+.theme-mountain #footer { padding-top: 11rem; }   /* room for the beam to fall onto the glass panel */
+.foot-laser { position: absolute; left: 0; right: 0; top: 0; z-index: 0; pointer-events: none; }
+.laser-flow-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.theme-mountain #footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 70%; pointer-events: none;   /* a soft blue glow for the glass to catch */
+  background: radial-gradient(55% 60% at 30% 10%, rgba(var(--blue-rgb), .38), transparent 70%), radial-gradient(40% 50% at 85% 30%, rgba(var(--acc-rgb), .06), transparent 70%); }
+.foot-glass { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 38px 40px 32px; border-radius: 28px; width: calc(100% - 2 * var(--pad));
+  background: rgba(18, 24, 38, .42); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9), 0 10px 30px -18px rgba(0, 0, 0, .6); }
+.foot-rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 -12px 24px -18px rgba(120, 170, 255, .35);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07) 0%, transparent 40%); }
+.foot-glass .foot-top { padding: 0; max-width: none; grid-template-columns: 1.15fr 1fr; }
+.foot-glass .foot-cols { grid-template-columns: 1fr 1.3fr; }
+.foot-glass .legal { margin-top: 0; }
+/* the panel's inside: topo lines, a headline, numbered links, project details, the climb in numbers, a bottom bar */
+.fg-topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; border-radius: inherit;
+  -webkit-mask-image: radial-gradient(80% 90% at 62% 30%, #000 20%, transparent 75%); mask-image: radial-gradient(80% 90% at 62% 30%, #000 20%, transparent 75%); }
+.fg-topo path { fill: none; stroke: rgba(122, 167, 220, .09); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fg-topo path.major { stroke: rgba(var(--acc-rgb), .1); }
+.foot-glass .foot-top, .fg-stats, .fg-bottom { position: relative; z-index: 1; }
+.fg-eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 4px 0 10px; font-size: 12px !important; font-weight: 500 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--m-dim, rgba(201,209,220,.7)); }
+.fg-eyebrow i, .foot-cols h4 i, .fg-made i { width: 6px; height: 6px; border-radius: 50%; background: var(--h-lime); box-shadow: 0 0 10px rgba(var(--acc-rgb), .8); flex: none; }
+.theme-mountain .foot-brand p.fg-cta { max-width: none; margin: 0 0 14px; font-family: var(--bebas); font-size: clamp(40px, 4.2vw, 64px); line-height: .92; text-transform: uppercase; letter-spacing: .01em;
+  background: var(--name-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fg-cta em { font-style: normal; display: block; background: linear-gradient(180deg, var(--acc-hi), var(--h-lime) 60%, var(--acc-lo)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(var(--acc-rgb), .25)); }
+.theme-mountain .foot-brand p#foot-blurb { max-width: 420px; }
+.foot-cols h4 { display: flex; align-items: center; gap: 9px; }
+/* numbered menu */
+.fg-menu a { display: inline-flex; align-items: baseline; gap: 12px; }
+.fm-n { font-size: 12px; letter-spacing: .12em; color: rgba(168,184,200,0.8); transition: color .2s; }
+.fm-go { font-style: normal; display: inline-block; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; }
+.fg-list a.is-lit .fm-go, .fg-list a:focus-visible .fm-go { opacity: 1; transform: none; }
+.fg-list a.is-lit .fm-n { color: rgba(var(--bg-rgb), .55); }
+/* projects with their headline number and date */
+.fg-projects li { margin-bottom: 14px; }
+.fg-projects a { display: inline-grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline; }
+.fg-projects b { font-weight: 500; }
+.fg-projects .fm-go { grid-row: 1; grid-column: 2; }
+.fp-meta { grid-column: 1 / -1; margin-top: 3px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--acc-rgb), .7); }
+.fg-list a.is-lit .fp-meta { color: rgba(var(--bg-rgb), .6); }
+/* the climb in numbers */
+.fg-stats { list-style: none; margin: 30px 0 0; padding: 22px 0; display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(160, 180, 210, .12); border-bottom: 1px solid rgba(160, 180, 210, .12); }
+.fg-stats li { display: flex; flex-direction: column; gap: 6px; padding: 4px 22px; border-left: 1px solid rgba(160, 180, 210, .1); transition: transform .3s; }
+.fg-stats li:first-child { border-left: 0; padding-left: 0; }
+.fg-stats li:hover { transform: translateY(-3px); }
+.fg-stats b { font-family: var(--bebas); font-weight: 400; font-size: clamp(34px, 3.2vw, 48px); line-height: .9; background: var(--name-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fg-stats b em { font-style: normal; color: var(--h-lime); -webkit-text-fill-color: var(--h-lime); margin-left: 2px; font-size: .6em; vertical-align: top; }
+.fg-stats span { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(168,184,200,0.8); }
+/* bottom bar */
+.fg-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 18px; }
+.fg-made { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(168,184,200,0.8); }
+.legal .heart { font-style: normal; color: var(--h-lime); text-shadow: 0 0 10px rgba(var(--acc-rgb), .6); }
+/* socials: round glass icons */
+.foot-socials { display: flex; gap: 10px; list-style: none; padding: 0; margin: 20px 0 0; }
+.fs-ico { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--m-text, #e8edf5);
+  background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 1px 0 rgba(255, 255, 255, .18); transition: color .25s, background .25s, transform .25s, box-shadow .25s; }
+.fs-ico svg { width: 18px; height: 18px; }
+.fs-ico:hover, .fs-ico:focus-visible { color: var(--h-black); background: var(--h-lime); transform: translateY(-3px); box-shadow: 0 10px 22px -8px rgba(var(--acc-rgb), .6); outline: none; }
+.fs-ico::after { content: attr(data-label); position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, -4px); opacity: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--h-lime); transition: opacity .2s, transform .2s; }
+.fs-ico:hover::after, .fs-ico:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+/* link lists: a lime pill glides to the link under the pointer */
+.fg-list { position: relative; list-style: none; padding: 0; margin: 0; }
+.fg-list li { position: relative; z-index: 1; }
+.fg-list a { transition: color .2s; }
+.theme-mountain .foot-cols a:hover { opacity: 1; }
+.fg-list a.is-lit { color: var(--h-black); }
+.fg-glide { position: absolute; left: 0; top: 0; z-index: 0; width: 0; height: 0; border-radius: 999px; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, var(--acc-hi), var(--h-lime) 55%, var(--acc-lo)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px -6px rgba(var(--acc-rgb), .55);
+  transition: transform .45s cubic-bezier(.34, 1.36, .64, 1), width .45s cubic-bezier(.34, 1.36, .64, 1), height .3s, opacity .25s; }
+.fg-list.is-gliding .fg-glide { opacity: 1; }
+/* the summit log */
+.summit-log { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; width: max-content; max-width: calc(100% - 2 * var(--pad));
+  margin: 34px auto 0; padding: 10px 12px 10px 20px; border-radius: 999px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--m-dim, rgba(201,209,220,.7));
+  background: rgba(18, 24, 38, .4); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09), inset 0 1px 0 rgba(255, 255, 255, .14); }
+.summit-log > i { font-style: normal; color: rgba(168,184,200,0.8); }
+.sl-item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sl-item svg { width: 14px; height: 14px; color: var(--h-lime); }
+.sl-item b { font-weight: 600; color: var(--m-text, #e8edf5); }
+.sl-status { color: var(--h-lime); }
+.sl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--h-lime); box-shadow: 0 0 0 0 rgba(var(--acc-rgb), .6); animation: sl-ping 2s ease-out infinite; }
+@keyframes sl-ping { 70%, 100% { box-shadow: 0 0 0 8px rgba(var(--acc-rgb), 0); } }
+.sl-top { font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 9px 16px; border-radius: 999px; cursor: pointer; color: var(--h-black); background: var(--h-lime);
+  font-weight: 700; transition: transform .25s, box-shadow .25s; }
+.sl-top:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(var(--acc-rgb), .7); }
+.theme-mountain .foot-giant { margin-top: 1.5rem; }
+@media (max-width: 899px) {
+  .theme-mountain #footer { padding-top: 8rem; }
+  .foot-glass { padding: 28px 22px 24px; border-radius: 22px; }
+  .foot-glass .foot-top { grid-template-columns: 1fr; gap: 30px; }
+  .fg-stats { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+  .fg-stats li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .fg-bottom { flex-direction: column; align-items: flex-start; }
+  .summit-log { border-radius: 22px; padding: 12px 14px; gap: 8px 10px; font-size: 12px; }
+  .summit-log > i { display: none; }
+}

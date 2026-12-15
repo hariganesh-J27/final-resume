@@ -8,204 +8,438 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a1a'/%3E%3Ctext x='16' y='23' font-family='Impact,sans-serif' font-size='20' text-anchor='middle' fill='%23f0ede8'%3EH%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@800;900&display=swap" rel="stylesheet">
+  <!-- fonts arrive without holding the page back: a slow font server used to leave the screen blank -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+  <meta name="theme-color" content="#080f1c">
+  <meta name="author" content="Hari Ganesh J">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hari Ganesh J — AI/ML Engineer">
+  <meta property="og:description" content="Five projects, four certificates and two degrees, told as one mountain expedition.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hari Ganesh J","jobTitle":"AI/ML Engineer & Computer Science student","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":["VIT Chennai","IIT Madras"],"sameAs":["https://github.com/hariganesh-J27","https://www.linkedin.com/in/hariganesh-j"]}</script>
+  <script src="js/data.js"></script>
+  <script>
+    /* Chosen before the first paint: the colour palette (js/data.js) and the experience mode.
+       cinematic = every animation; minimal = no pinning, no canvases, everything readable at once. Minimal is also what
+       visitors get when their system asks for reduced motion (they can still switch), and when the CDN libraries fail. */
+    (function (r) {
+      var m; try { m = localStorage.getItem('hg-mode'); } catch (e) {}
+      if (m !== 'cinematic' && m !== 'minimal') m = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'minimal' : 'cinematic';
+      r.dataset.mode = m; r.dataset.palette = (window.SITE && SITE.palette) || 'alpine'; r.dataset.zone = 'home';
+    })(document.documentElement);
+  </script>
+  <link rel="preload" as="image" href="assets/mountain.webp">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mountain-theme.css"> <!-- site-wide mountain theme -->
+  <link rel="stylesheet" href="css/expedition.css"> <!-- tracker, modes, weather, quick views -->
+  <noscript><style>#loader{display:none}#navbar{opacity:1}</style></noscript>
 </head>
-<body>
+<body class="theme-mountain">
+  <a class="skip-link" href="#projects">Skip to projects</a>
 
   <!-- Preloader -->
-  <div id="loader" aria-hidden="true">
-    <div class="loader-pill"><span class="loader-bar"></span></div>
-    <div class="loader-name" id="loader-name"></div>
+  <!-- the route climbs as files really arrive (counted by the script at the end of the page); it never waits for show -->
+  <div id="loader" role="status" aria-label="Loading">
+    <svg class="ld-peak" viewBox="0 0 320 150" aria-hidden="true">
+      <path class="ld-ridge" d="M0 140L38 112 62 122 104 74 122 88 168 22 196 60 212 50 250 100 272 90 320 140"/>
+      <path class="ld-route" pathLength="1" d="M20 138C52 130 70 134 92 112S112 100 126 98 142 74 148 66 160 44 168 22"/>
+      <circle class="ld-top" cx="168" cy="22" r="3.500"/>
+    </svg>
+    <div class="loader-name" id="loader-name">HARI GANESH J</div>
+    <i class="ld-mist"></i>
   </div>
 
   <!-- Film grain overlay -->
   <div class="grain" aria-hidden="true"></div>
 
   <!-- Floating pill navigation -->
-  <nav id="navbar" aria-label="Main">
-    <div class="nav-brand" id="nav-brand"></div>
-    <div class="nav-links">
-      <a href="#hero-section">Home<i></i></a>
-      <a href="#about">About<i></i></a>
-      <a href="#tech-stack">Tech Stack<i></i></a>
-      <a href="#projects">Projects<i></i></a>
+  <!-- the dock: a liquid-glass pill nav (js/pill-nav.js, a port of React Bits' PillNav) -->
+  <nav id="navbar" class="pill-nav" data-layout="split" aria-label="Main">
+    <span class="pill-nav__logo pill-nav__surface">
+      <a class="pill-nav__logo-link" href="#hero-section" aria-label="Hari Ganesh J — home"><span class="pill-nav__mark nav-brand" id="nav-brand"></span></a>
+      <span class="pill-nav__rim"></span>
+    </span>
+    <span class="nav-alt mono" aria-hidden="true"><b class="alt-now">0</b> m</span>
+    <div class="pill-nav__bar pill-nav__surface">
+      <div class="pill-nav__track">
+        <ul class="pill-nav__list nav-links">
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#hero-section"><span class="pill-nav__face">Home</span></a></li>
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#about"><span class="pill-nav__face">About</span></a></li>
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#tech-stack"><span class="pill-nav__face">Tech Stack</span></a></li>
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#certificates"><span class="pill-nav__face">Certificates</span></a></li>
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#projects"><span class="pill-nav__face">Projects</span></a></li>
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#contact"><span class="pill-nav__face">Contact</span></a></li>
+        </ul>
+        <span class="pill-nav__glide" aria-hidden="true"></span>
+        <div class="pill-nav__ink" aria-hidden="true"><span class="pill-nav__ink-item">Home</span><span class="pill-nav__ink-item">About</span><span class="pill-nav__ink-item">Tech Stack</span><span class="pill-nav__ink-item">Certificates</span><span class="pill-nav__ink-item">Projects</span><span class="pill-nav__ink-item">Contact</span></div>
+        <span class="pill-nav__dot" aria-hidden="true"></span>
+      </div>
+      <span class="pill-nav__rim"></span>
     </div>
-    <div class="nav-right">
-      <button id="sound-toggle" type="button" title="Mute UI sounds" aria-label="Toggle sound" aria-pressed="true">
+    <span class="pill-nav__logo nav-resume pill-nav__surface">
+      <a class="pill-nav__logo-link js-resume" href="assets/resume.pdf" aria-label="Download résumé (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span>Résumé</span></a>
+      <span class="pill-nav__rim"></span>
+    </span>
+    <span class="pill-nav__logo nav-mode pill-nav__surface">
+      <button class="pill-nav__logo-link js-mode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="im-cine" d="M2.5 19.5L9 8l4 6.5 2.5-4 6 9zM17 3.5v3M15.500 5h3"/><path class="im-mini" d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <span class="pill-nav__rim"></span>
+    </span>
+    <span class="pill-nav__logo pill-nav__sound pill-nav__surface">
+      <button id="sound-toggle" class="pill-nav__logo-link" type="button" title="Mute UI sounds" aria-label="Toggle sound" aria-pressed="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path class="wave" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
         </svg>
       </button>
-      <a href="#contact" class="nav-cta">Contact</a>
+      <span class="pill-nav__rim"></span>
+    </span>
+    <button class="pill-nav__toggle pill-nav__surface" type="button" aria-expanded="false" aria-controls="pn-panel" aria-label="Open menu">
+      <span class="pill-nav__burger" aria-hidden="true"><span class="pill-nav__line pill-nav__line--top"></span><span class="pill-nav__line pill-nav__line--bottom"></span></span>
+      <span class="pill-nav__rim"></span>
+    </button>
+    <div class="pill-nav__panel pill-nav__surface" id="pn-panel" hidden>
+      <ul class="pill-nav__menu">
+        <li><a class="pill-nav__row" href="#hero-section" tabindex="-1">Home</a></li>
+        <li><a class="pill-nav__row" href="#about" tabindex="-1">About</a></li>
+        <li><a class="pill-nav__row" href="#tech-stack" tabindex="-1">Tech Stack</a></li>
+        <li><a class="pill-nav__row" href="#certificates" tabindex="-1">Certificates</a></li>
+        <li><a class="pill-nav__row" href="#projects" tabindex="-1">Projects</a></li>
+        <li><a class="pill-nav__row" href="#contact" tabindex="-1">Contact</a></li>
+        <li class="pn-extra"><a class="pill-nav__row js-resume" href="assets/resume.pdf" tabindex="-1">Résumé ↓</a><button class="pill-nav__row js-mode" type="button" tabindex="-1"><span class="js-mode-name"></span></button></li>
+      </ul>
+      <span class="pill-nav__rim"></span>
     </div>
   </nav>
 
-  <main>
-    <!-- ============ HERO (500vh scroll sequence) ============ -->
+  <!-- expedition tracker: where you are on the climb; every checkpoint is a link (js/expedition.js) -->
+  <div class="xp-bar" aria-hidden="true"><i id="xp-bar"></i></div>
+  <nav class="xp" id="xp" aria-label="Expedition progress"></nav>
+
+  <main id="main">
+    <!-- ============ HERO (ScrollExpand opening, ported from React Bits: a framed "Hello" opens up as you
+         scroll and becomes the first page — name + mountain. The scene inside the frame is the first page itself.) ============ -->
     <div id="hero-section">
       <div class="hero-stage">
-        <canvas id="dust"></canvas>
-
-        <div class="ghost" id="ghost"><span id="ghost-word"></span></div>
-
-        <canvas id="burst"></canvas>
-
-        <div class="hero-center" id="hero-center">
-          <h1 id="hero-name" aria-label=""></h1>
-          <h2 id="hero-sub"></h2>
-        </div>
-
-        <div class="slide-dashes" id="slide-dashes"></div>
-
-        <div class="hero-intro" id="hero-intro">
-          <div class="intro-hello" id="intro-eyebrow"></div>
-          <h2 id="intro-name"></h2>
-          <div class="intro-type" aria-label="Role"><span id="intro-type-text"></span><span class="type-cursor" aria-hidden="true">|</span></div>
-          <div class="intro-actions">
-            <a class="intro-btn" href="#about"><span id="intro-btn-label"></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg>
-            </a>
-            <div class="intro-links" id="intro-links"></div>
+        <div class="hero-frame" id="hero-frame">
+          <div class="hero-media" id="hero-media">
+            <div class="hero-intro" id="hero-intro">
+              <!-- behind the name: the distant range and the light on the summit -->
+              <div class="hero-mountains hero-back" aria-hidden="true">
+                <div class="m-layer m-far" style="--d:-3;--v:.22"></div>
+                <div class="m-light"></div>
+              </div>
+              <!-- name sits BEHIND the near mountain, the side block in FRONT of it -->
+              <div class="intro-head">
+                <div class="intro-hello" id="intro-eyebrow"></div>
+                <h1 id="intro-name"></h1>
+              </div>
+              <div class="hero-mountains" aria-hidden="true">
+                <!-- depth, back to front: (distant range · summit light, above) · portrait · mist · main range · cloud bank · snow -->
+                <!-- Photo of the distant range: same free Unsplash source as assets/story-peak.webp, hazed and made small -->
+                <!-- Hari's portrait as a mist rising behind the range (from his own illustrated sticker; monochrome, dotted, fading into the fog) -->
+                <img class="m-layer m-portrait" src="assets/portrait-mist.webp" alt="" draggable="false" style="--d:-5;--v:.16">
+                <div class="m-mist"></div>
+                <!-- Photo: Marek Piwnicki on Unsplash (Unsplash License), sky cut out + colour-graded -->
+                <img class="m-layer m-photo" src="assets/mountain.webp" alt="" style="--d:-12">
+                <canvas class="m-fog" id="m-fog"></canvas>
+                <canvas class="m-snow" id="m-snow"></canvas>
+              </div>
+              <div class="intro-side">
+                <div class="intro-type" aria-label="Role"><span id="intro-type-text"></span><span class="type-cursor" aria-hidden="true">|</span></div>
+                <div class="intro-cta">
+                  <a class="cta-main" href="#projects">View projects <span aria-hidden="true">→</span></a>
+                  <a class="cta-ghost js-resume" href="assets/resume.pdf">Résumé <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+        <div class="hero-hello" id="hero-hello" aria-hidden="true"><span>Hello</span></div>
         <div class="scroll-hint" id="scroll-hint"></div>
+        <button type="button" class="skip-intro mono" id="skip-intro">Skip intro <span aria-hidden="true">→</span></button>
       </div>
     </div>
 
     <!-- ============ ABOUT / TIMELINE ============ -->
     <section id="about">
+      <svg class="topo" id="topo" aria-hidden="true"></svg>
       <div class="sec-head">
         <div class="eyebrow" id="about-eyebrow"></div>
         <h2 class="sec-title" id="about-title"></h2>
         <div class="stats" id="stats"></div>
-        <div class="tabs" id="tabs" role="tablist">
-          <button type="button" class="tab is-active" data-filter="all" role="tab">All Milestones</button>
-          <button type="button" class="tab" data-filter="core" role="tab">Core Story</button>
-          <button type="button" class="tab" data-filter="edu" role="tab">Education &amp; Work</button>
+      </div>
+
+      <!-- The story as one climb on a contour-line mountain (scroll moves the climber): school trailhead → two ropes → camps → summit -->
+      <ol class="lite-story" id="lite-story"></ol>   <!-- minimal mode: the same story as a plain list -->
+      <div class="ascent" id="ascent">
+        <div class="ascent-stage">
+          <div class="ascent-peak" id="ascent-peak">
+            <svg class="ascent-svg" id="ascent-svg" viewBox="0 0 1000 623.3" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="ascent-shade" aria-hidden="true"></div>
+          <div class="ascent-head">
+            <div class="eyebrow" id="ascent-eyebrow"></div>
+            <h3 class="ascent-title" id="ascent-title"></h3>
+          </div>
+          <article class="ascent-card" id="ascent-card" aria-live="polite">
+            <div class="t-label" id="ac-label"></div>
+            <h3 id="ac-title"></h3>
+            <div class="t-sub" id="ac-sub"></div>
+            <div class="ac-text" id="ac-text"></div>
+            <div class="tags" id="ac-tags"></div>
+          </article>
+          <div class="altimeter">
+            <span class="alt-label" aria-hidden="true">Altitude</span>
+            <b class="alt-val" aria-hidden="true"><span id="alt-val">0</span><small> m</small></b>
+            <span class="alt-camp" id="alt-camp" aria-hidden="true"></span>
+            <div class="alt-gauge" aria-hidden="true"><i id="alt-fill"></i></div>
+            <ol class="alt-camps" id="alt-camps" aria-label="Jump to a milestone"></ol>
+          </div>
         </div>
       </div>
-      <div class="timeline" id="timeline">
-        <svg class="tl-path" id="tl-svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="tl-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
-              <stop offset="0" stop-color="#58a6ff"/>
-              <stop offset=".55" stop-color="#8b7bff"/>
-              <stop offset="1" stop-color="#3fb950"/>
-            </linearGradient>
-            <filter id="tl-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-          </defs>
-          <path id="tl-base" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="2"/>
-          <path id="tl-glow" fill="none" stroke="url(#tl-grad)" stroke-width="7" filter="url(#tl-blur)" opacity=".55" pathLength="1"/>
-          <path id="tl-line" fill="none" stroke="url(#tl-grad)" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
-          <g id="tl-nodes"></g>
-          <circle id="tl-head" r="6" fill="#fff" opacity="0"/>
-        </svg>
-        <div id="tl-items"></div>
-      </div>
+
     </section>
 
-    <!-- ============ TECH STACK (5-stage pipeline) ============ -->
+    <!-- ============ TECH STACK (the stack as altitude bands on a peak made of snow dots: base = Code … summit = Telemetry) ============ -->
     <section id="tech-stack">
-      <div class="tech-stage">
-        <canvas id="aurora"></canvas>
-        <canvas id="tunnel"></canvas>
-        <div class="tech-vignette"></div>
+      <div class="lite-tech" id="lite-tech"></div>   <!-- minimal mode: every layer open at once -->
+      <div class="tech-stage" id="tech-stage">
+        <div class="tech-sky" aria-hidden="true"></div>
+        <div class="peak" id="peak" role="img" aria-label="My tech stack as layers of a snow peak, from Code at the base to Telemetry at the summit">
+          <!-- A peak made of snow dots (positions sampled from a photo by ecmadao on Unsplash, Unsplash License) -->
+          <canvas class="peak-dots" id="peak-dots"></canvas>
+          <div class="peak-bands" id="peak-bands"></div>
+          <div class="peak-fog" aria-hidden="true"></div>
+          <div class="peak-flag" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="peak-legend" id="peak-legend"></div>
         <div class="tech-head">
           <div class="eyebrow" id="tech-eyebrow"></div>
           <h2 class="sec-title" id="tech-title"></h2>
+          <p class="tech-hint mono">Built from the bedrock up · tap any layer</p>
         </div>
-        <div class="pipeline" id="pipeline"></div>
-        <p class="tech-desc" id="tech-desc"></p>
+        <article class="tech-panel" id="tech-panel" aria-live="polite">
+          <div class="tp-num mono" id="tp-num"></div>
+          <h3 id="tp-name"></h3>
+          <ul class="tp-tools" id="tp-tools"></ul>
+          <p id="tp-text"></p>
+        </article>
         <div class="tech-foot"><span class="mono" id="tech-stage-name">Scroll ↓</span><span class="mono" id="tech-count">01 / 05</span></div>
       </div>
     </section>
 
-    <!-- ============ CERTIFICATES ============ -->
+    <!-- ============ CERTIFICATES (one 3D ring of the certificates, slowly turning; each card shows the certificate itself) ============ -->
     <section id="certificates">
       <div class="sec-head">
         <div class="eyebrow" id="cert-eyebrow"></div>
         <h2 class="sec-title" id="cert-title"></h2>
         <p class="sec-blurb" id="cert-blurb"></p>
+        <p class="pm-hint cert-hint mono"><i aria-hidden="true"></i>Tear a stub, or just tap a certificate to read it</p>
       </div>
-      <div class="marquee"><div class="marquee-track" id="cert-row-1"></div></div>
-      <div class="marquee"><div class="marquee-track reverse" id="cert-row-2"></div></div>
+      <div class="summits" id="summits">
+        <div class="cert-ring" id="cert-ring"><div class="ring" id="ring"></div></div>
+        <div class="ring-ctrl">
+          <button type="button" class="ring-btn" id="ring-prev" aria-label="Previous certificate">←</button>
+          <span class="ring-count mono" id="ring-count">01 / 04</span>
+          <button type="button" class="ring-btn" id="ring-next" aria-label="Next certificate">→</button>
+        </div>
+        <div class="ring-view"><button type="button" class="cta-ghost" id="ring-view">View certificate</button></div>
+      </div>
+      <!-- certificate viewer: opens once a card's stub is torn off (or the certificate is clicked) -->
+      <div class="cv" id="cv" hidden>
+        <div class="cv-box" role="dialog" aria-modal="true" aria-label="Certificate">
+          <button type="button" class="cv-close" id="cv-close" aria-label="Close">✕</button>
+          <figure class="cv-full" id="cv-full">
+            <div class="cv-frame" id="cv-frame"></div>
+            <figcaption><span class="cv-tools"><button type="button" class="pm-btn" id="cv-prev" aria-label="Previous certificate">←</button><button type="button" class="pm-btn" id="cv-zoom" aria-label="Zoom in" aria-pressed="false">＋</button><button type="button" class="pm-btn" id="cv-next" aria-label="Next certificate">→</button></span><span class="mono" id="cv-cap"></span><a class="pm-open" id="cv-pdf" href="#" target="_blank" rel="noopener"><span>Open PDF</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figcaption>
+          </figure>
+        </div>
+      </div>
       <div class="cert-cta"><a id="cert-profile" class="pill-outline" href="#" target="_blank" rel="noopener"></a></div>
     </section>
 
-    <!-- ============ PROJECTS (pinned horizontal scroll) ============ -->
+    <!-- ============ PROJECTS (a candlestick "range" over Mount Fuji: each peak of the chart is one project) ============ -->
     <section id="projects">
-      <div class="proj-head eyebrow" id="proj-eyebrow"></div>
-      <div class="proj-track" id="proj-track"></div>
-      <div class="proj-progress"><span id="proj-bar"></span></div>
+      <!-- Photo: Benjamin George on Unsplash (Unsplash License) -->
+      <div class="pc-cam" id="pc-cam">   <!-- the "camera": moves towards the summit you open -->
+        <div class="pc-bg" aria-hidden="true"></div>
+        <div class="pc-clouds" aria-hidden="true"><i></i><i></i></div>
+        <svg class="pc-chart" id="pc-chart" aria-hidden="true"></svg>
+        <div class="pc-labels" id="pc-labels" role="group" aria-label="Projects, one per summit"></div>
+      </div>
+      <div class="pm-head">
+        <div class="eyebrow" id="proj-eyebrow"></div>
+        <h2 class="pm-heading" id="proj-title"></h2>
+        <div class="pv" id="pv" role="group" aria-label="How to view the projects">
+          <button type="button" data-view="explore" aria-pressed="true">Explore</button><button type="button" data-view="quick" aria-pressed="false">Quick view</button>
+        </div>
+        <p class="pm-hint mono"><i aria-hidden="true"></i>Tap a summit to inspect</p>
+      </div>
+      <div class="pc-ticker mono" id="pc-ticker"></div>
+      <div class="pq" id="pq"></div>   <!-- quick view: every project at once -->
+
+      <!-- details of the project you click -->
+      <div class="pc-panel" id="pc-panel" hidden>
+        <div class="pc-card" role="dialog" aria-modal="true" aria-labelledby="pc-title">
+          <button type="button" class="pc-close" id="pc-close" aria-label="Close">✕</button>
+          <div class="pc-main">
+            <div class="pc-summit mono" id="pc-summit"></div>
+            <h3 class="pc-title" id="pc-title"></h3>
+            <div class="pc-cat mono" id="pc-cat"></div>
+            <p class="pc-desc" id="pc-desc"></p>
+            <div class="pc-tags" id="pc-tags"></div>
+            <div class="pc-shots" id="pc-shots" hidden></div>
+          </div>
+          <aside class="pc-side">
+            <span class="pc-badge mono" id="pc-badge"></span>
+            <div class="pc-name" id="pc-name"></div>
+            <b class="pc-stat" id="pc-stat"></b>
+            <span class="pc-stat-label mono" id="pc-stat-label"></span>
+            <ul class="pc-lines" id="pc-lines"></ul>
+          </aside>
+          <div class="pc-actions">
+            <div class="pc-dots" id="pc-dots" aria-hidden="true"></div>
+            <button type="button" class="pm-btn" id="pc-prev" aria-label="Previous summit">←</button>
+            <a class="pm-open" id="pc-open" href="#" target="_blank" rel="noopener"><span>Inspect architecture</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" class="pm-btn" id="pc-next" aria-label="Next summit">→</button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- ============ CONTACT (a night summit with a signal beacon; the form is the summit register) ============ -->
     <section id="contact">
+      <!-- a night summit with a radio beacon pulsing from the peak: "send a signal" -->
+      <div class="contact-peak" aria-hidden="true">
+        <!-- Photo: Tyler Lastovich on Unsplash (Unsplash License), sky cut out + colour-graded -->
+        <div class="cp-stars"></div>
+        <img class="cp-photo" src="assets/ice-peak.webp" alt="" draggable="false" loading="lazy" decoding="async" width="1800" height="968">
+        <svg class="cp-flag" id="cp-flag" viewBox="0 0 60 70"><path class="pole" d="M6 70V4"/><path class="cloth" d="M7 6C18 1 28 12 52 7C50 14 51 20 53 27C30 32 19 21 7 27Z"/></svg>
+      </div>
+      <div class="lanyard" id="lanyard"></div>
       <div class="contact-grid">
         <div class="contact-left">
           <div class="eyebrow" id="contact-eyebrow"></div>
           <h2 class="contact-title" id="contact-title"></h2>
           <p class="contact-blurb" id="contact-blurb"></p>
-          <div class="direct">
-            <span class="label">Direct contact</span>
-            <div class="direct-row">
-              <a id="contact-email" href="#"></a>
-              <button type="button" id="copy-email" class="copy-btn">Copy Email</button>
-            </div>
-            <ul class="direct-meta">
-              <li><span>Phone / WhatsApp</span><a id="contact-phone" href="#"></a></li>
-              <li><span>Location</span><b id="contact-location"></b></li>
-            </ul>
-          </div>
+          <ul class="signals">
+            <li class="signal">
+              <span class="sig-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <div class="sig-body"><span class="sig-label">Email</span><a id="contact-email" href="#"></a></div>
+              <button type="button" id="copy-email" class="copy-btn" aria-live="polite">Copy email</button>
+            </li>
+            <li class="signal">
+              <span class="sig-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <div class="sig-body"><span class="sig-label">Phone / WhatsApp</span><a id="contact-phone" href="#"></a></div>
+            </li>
+            <li class="signal">
+              <span class="sig-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <div class="sig-body"><span class="sig-label">Location</span><b id="contact-location"></b></div>
+            </li>
+          </ul>
         </div>
+        <!-- the base station: a radio mast rising from the summit; the summit register hangs from its beacon on a lanyard.
+             Tap the card to flip it and sign the register (js/lanyard.js — a port of React Bits' Lanyard, needs WebGL). -->
+        <div class="reg-stage" id="reg-stage">
+          <svg class="reg-mast" id="reg-mast" aria-hidden="true"></svg>
+          <div class="beacon"><i></i><i></i><i></i><b></b><span class="mono">Base station · send a signal</span></div>
+          <p class="reg-hint mono" id="reg-hint" aria-hidden="true">Tap the card to sign the register</p>
         <form class="contact-card" id="contact-form" novalidate>
-          <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
-          <label>Email<input type="email" name="email" placeholder="john@example.com" autocomplete="email" required></label>
-          <label>Message<textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea></label>
-          <button type="submit" class="send-btn">Send message</button>
+          <div class="cc-head">
+            <span class="cc-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3" stroke="currentColor" stroke-width="1.6"/><path d="M5 4h12l-3 4 3 4H5" fill="currentColor"/></svg></span>
+            <div><b>Summit register</b><span>Fill in your details to draft an email in your mail client.</span></div>
+            <button type="button" class="cc-back" id="cc-back" aria-label="Flip the card back">↺</button>
+          </div>
+          <div class="log-meta mono" aria-hidden="true"><span id="log-date"></span><span>8,848 m</span></div>
+          <div class="fld"><label for="f-name">Name</label><input id="f-name" type="text" name="name" placeholder="Your name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+          <div class="fld"><label for="f-email">Email</label><input id="f-email" type="email" name="email" placeholder="you@domain.com" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+          <div class="fld"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="5" maxlength="1500" placeholder="Tell me about your project, role, or idea..." required aria-describedby="e-message"></textarea><span class="err" id="e-message"></span></div>
+          <button type="submit" class="send-btn"><span>Send message</span><i aria-hidden="true">→</i></button>
           <p class="form-note" id="form-note" role="status"></p>
+          <div class="log-stamp" id="log-stamp" aria-hidden="true">Entry<br>logged</div>
         </form>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer id="footer">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <div class="foot-brand-top">
-          <div class="logo-box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg>
+    <!-- a beam of light drops onto the glass panel and spills over its edges (js/laser-flow.js, a port of React Bits' LaserFlow) -->
+    <div class="foot-laser" id="foot-laser" aria-hidden="true"></div>
+    <!-- base camp: the links sit on a liquid-glass panel (like the dock) -->
+    <div class="foot-glass">
+      <svg class="fg-topo" id="fg-topo" aria-hidden="true" preserveAspectRatio="none"></svg>
+      <div class="foot-top">
+        <div class="foot-brand">
+          <div class="foot-brand-top">
+            <div class="logo-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg>
+            </div>
+            <a class="resume-btn" id="resume-btn" href="assets/resume.pdf" download>Download Resume
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            </a>
           </div>
-          <a class="resume-btn" id="resume-btn" href="#" download>Download Resume
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-          </a>
+          <h3 class="fg-eyebrow mono" id="foot-name"></h3>
+          <p class="fg-cta">Ready for the <em>next ascent?</em></p>
+          <p id="foot-blurb"></p>
+          <ul class="foot-socials" id="foot-socials" aria-label="Socials"></ul>
         </div>
-        <h3 id="foot-name"></h3>
-        <p id="foot-blurb"></p>
-        <div class="legal">
-          <span id="legal-1"></span>
-          <span id="legal-2"></span>
+        <div class="foot-cols">
+          <div><h4><i aria-hidden="true"></i>Menu</h4><ul class="fg-list fg-menu" id="foot-menu"></ul></div>
+          <div><h4><i aria-hidden="true"></i>Featured Projects</h4><ul class="fg-list fg-projects" id="foot-projects"></ul></div>
         </div>
       </div>
-      <div class="foot-cols">
-        <div><h4>Menu</h4><ul id="foot-menu"></ul></div>
-        <div><h4>Socials</h4><ul id="foot-socials"></ul></div>
-        <div><h4>Featured Projects</h4><ul id="foot-projects"></ul></div>
+      <!-- the climb in numbers -->
+      <ul class="fg-stats" id="fg-stats"></ul>
+      <div class="fg-bottom">
+        <div class="legal"><span id="legal-1"></span><span id="legal-2"></span></div>
+        <span class="fg-made mono"><i aria-hidden="true"></i>Designed &amp; built at base camp · Chennai</span>
       </div>
+      <span class="foot-rim" aria-hidden="true"></span>
     </div>
+
+    <!-- summit log: where, when, and a way back down -->
+    <div class="summit-log mono" id="summit-log">
+      <span class="sl-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b id="sl-coords"></b></span>
+      <i aria-hidden="true">·</i><span class="sl-item" id="sl-place"></span>
+      <i aria-hidden="true">·</i><span class="sl-item">Local time <b id="sl-time">--:--</b></span>
+      <i aria-hidden="true" id="sl-status-sep">·</i><span class="sl-item sl-status" id="sl-status"><span class="sl-dot" aria-hidden="true"></span><span id="sl-status-text"></span></span>
+      <button type="button" class="sl-top" id="sl-top">↑ Back to base camp</button>
+    </div>
+
+    <!-- the summit: the giant name, cut out of the mountain; it rises as you arrive -->
     <div class="foot-giant" aria-hidden="true">
       <div class="foot-landscape"></div>
       <div class="foot-word" id="foot-word"></div>
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+  <script>
+    /* Load order: the animation libraries in parallel, each with a second CDN behind it, then this site's own scripts in
+       order. If a library can't be had the page still comes up, in minimal mode (see the top of js/main.js).
+       js/lanyard.js and js/laser-flow.js are not here: main.js fetches them when their section comes near. */
+    (function (d) {
+      var root = d.documentElement, cine = root.dataset.mode === 'cinematic', file = location.protocol === 'file:', done = 0, total = 1;
+      var tick = function () { done++; root.style.setProperty('--load', Math.min(1, done / total).toFixed(3)); };
+      function add(src) { return new Promise(function (ok, no) { var s = d.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = no; d.head.appendChild(s); }); }
+      function within(ms, p) { return Promise.race([p, new Promise(function (_, no) { setTimeout(no, ms); })]); }
+      function lib(a, b) { return within(4000, add(a)).catch(function () { return within(4000, add(b)); }).catch(function () {}).then(tick); }
+      var jsd = 'https://cdn.jsdelivr.net/npm/', cf = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/';
+      var own = cine ? ['assets/snow-peak-dots.js', 'js/dither-veil.js'] : [];
+      if (cine && file) own.push('assets/mountain-data.js');          // opened from a folder: WebGL may only read the hero photo as a data URI
+      own = own.concat(['js/pill-nav.js', 'js/main.js', 'js/expedition.js'], cine ? ['js/mountain-theme.js'] : []);
+      total = own.length + (cine ? 3 : 0) + 1;
+      var photo = new Image(); photo.onload = photo.onerror = tick; photo.src = 'assets/mountain.webp';
+      if (!file) own.forEach(function (src) { var l = d.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = src; d.head.appendChild(l); });
+      var libs = cine ? [lib(cf + 'gsap.min.js', jsd + 'gsap@3.12.5/dist/gsap.min.js'), lib(cf + 'ScrollTrigger.min.js', jsd + 'gsap@3.12.5/dist/ScrollTrigger.min.js'),
+        lib(jsd + 'lenis@1.1.13/dist/lenis.min.js', 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js')] : [];
+      // one after the other (they are preloaded already); a request that drops is tried once more
+      Promise.all(libs).then(function () { own.reduce(function (p, src) { return p.then(function () {
+        return add(src).catch(function () { return add(src + '?again'); }).catch(function () { console.warn('Could not load ' + src); }).then(tick); }); }, Promise.resolve()); });
+      // nobody gets stuck here: if the page has not come up after 12 s (or its main script broke), drop the curtain anyway
+      setTimeout(function () { if (!window.HG) { var l = d.getElementById('loader'), n = d.getElementById('navbar'); if (l) l.remove(); if (n) n.style.opacity = 1; } }, 12000);
+    })(document);
+  </script>
 </body>
 </html>
